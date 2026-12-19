@@ -3,7 +3,8 @@ packages: []
 allowBuilds:
   esbuild: true
 
-# Force patched transitive versions (Dependabot alerts). Drop each entry once
-# the parent package depends on a patched release itself.
+# Dependabot: every Vite 5 release is affected and VitePress 1.6 asks for Vite 5.
+# The site builds on Vite 6 (the docs workflow builds it on each PR).
+# Remove this once VitePress depends on Vite >=6.4.6 itself.
 overrides:
   'vite@<6.4.6': ^6.4.6
